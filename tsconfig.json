@@ -5,6 +5,7 @@
   "extends": "@docusaurus/tsconfig",
   "compilerOptions": {
     "baseUrl": ".",
+    "lib": ["DOM", "DOM.Iterable", "ES2023"],
     "ignoreDeprecations": "6.0",
     "strict": true
   },

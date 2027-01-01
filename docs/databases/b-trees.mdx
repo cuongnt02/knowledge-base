@@ -1,0 +1,25 @@
+---
+title: B-trees
+status: new
+questions:
+  - How can two writers split a node at the same time?
+keywords: [database, index, tree, storage, disk]
+---
+
+import BTree from '@site/src/components/BTree';
+
+## What it is
+
+A B-tree is a sorted tree whose nodes each hold many keys. A binary tree asks one question per node. A B-tree asks hundreds, so it needs very few levels.
+
+That matters because databases read storage a page at a time. If one node fills one page, the height of the tree is roughly the number of pages you must read.
+
+## Why it stays balanced
+
+New keys always go into a leaf. When a node is full it splits, and its middle key moves up. The tree only gets taller when the root itself splits, so every leaf stays at the same depth.
+
+<BTree />
+
+## Example
+
+Suppose each node has `300` children. Three levels can reach `300 × 300 × 300`, or 27 million entries, in three page reads. A balanced binary tree would need about 25 steps.
