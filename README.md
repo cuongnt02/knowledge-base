@@ -1,43 +1,38 @@
-# Website
+# Oliver and his knowledge dump
 
-This website is built using [Docusaurus](https://docusaurus.io/), a modern static website generator.
+Notes on what I learn, as a terminal with a small game on top. Built with [Docusaurus](https://docusaurus.io/).
 
-## Installation
+## Add a note
+
+1. Copy `docs/_template.mdx` into a topic folder, for example `docs/databases/b-trees.mdx`. A new folder is a new topic.
+2. Write it, commit it. That's all: dates, the game and the replay come from Git.
+
+| Front matter | Meaning |
+| --- | --- |
+| `status` | `new` or `done` |
+| `questions` | What I can't explain yet. Delete a line once I can. |
+| `keywords` | Extra words that should find the note |
+| `book` | Optional name for the book this note belongs to |
+
+Link notes to each other in the text with relative paths, like `[B-trees](../databases/b-trees.mdx)`. Four linked notes in one topic become a book with its own page.
+
+## Add a blog post
+
+Add `blog/2027-01-31-some-story.mdx`. In its front matter, `notes: [databases/b-trees]` ties it to the notes behind it.
+
+## Run it
 
 ```bash
 npm install
+npm start          # local site with live reload
+npm run build      # what gets deployed
+npm run typecheck
 ```
 
-**Note**: feel free to use the package manager of your choice.
+Pushing to `main` deploys to GitHub Pages.
 
-## Local Development
+## Where things are
 
-```bash
-npm run start
-```
-
-This command starts a local development server and opens up a browser window. Most changes are reflected live without having to restart the server.
-
-## Build
-
-```bash
-npm run build
-```
-
-This command generates static content into the `build` directory and can be served using any static contents hosting service.
-
-## Deployment
-
-Using SSH:
-
-```bash
-USE_SSH=true npm run deploy
-```
-
-Not using SSH:
-
-```bash
-GIT_USER=<Your GitHub username> npm run deploy
-```
-
-If you are using GitHub Pages for hosting, this command is a convenient way to build the website and push to the `gh-pages` branch.
+- `plugins/knowledge.ts` reads the notes, the blog and their Git history.
+- `src/shell/` is the frame: commands, the game, the AI that isn't one.
+- `src/theme/` replaces the Docusaurus pages with ones that fit the frame.
